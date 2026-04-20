@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    { "id": "START", "type": "start", "text": "Good evening. Let’s reflect on your day.", "next": "A1_Q1" },
+
+    {
+      "id": "A1_Q1",
+      "type": "question",
+      "text": "How was your day overall?",
+      "options": ["Productive", "Mixed", "Stressful", "Frustrating"],
+      "next": {
+        "Productive": "A1_Q2_HIGH",
+        "Mixed": "A1_Q2_HIGH",
+        "Stressful": "A1_Q2_LOW",
+        "Frustrating": "A1_Q2_LOW"
+      }
+    },
+
+    {
+      "id": "A1_Q2_HIGH",
+      "type": "question",
+      "text": "When things went well, what made it happen?",
+      "options": ["My effort", "Team support", "Luck", "Adapted"],
+      "signal": ["axis1:internal", "axis1:external", "axis1:external", "axis1:internal"],
+      "next": "A1_Q3"
+    },
+
+    {
+      "id": "A1_Q2_LOW",
+      "type": "question",
+      "text": "When things went wrong?",
+      "options": ["Tried to fix", "Waited", "Blamed", "Felt stuck"],
+      "signal": ["axis1:internal", "axis1:external", "axis1:external", "axis1:external"],
+      "next": "A1_Q3"
+    },
+
+    {
+      "id": "A1_Q3",
+      "type": "question",
+      "text": "How did you respond to challenges?",
+      "options": ["Took responsibility", "Avoided", "Acted with help", "Ignored"],
+      "signal": ["axis1:internal", "axis1:external", "axis1:internal", "axis1:external"],
+      "next": "BRIDGE_1_2"
+    },
+
+    { "id": "BRIDGE_1_2", "type": "bridge", "text": "Now let's shift to contribution.", "next": "A2_Q1" },
+
+    {
+      "id": "A2_Q1",
+      "type": "question",
+      "text": "Did you help others today?",
+      "options": ["Yes actively", "Sometimes", "Expected help", "Felt ignored"],
+      "signal": ["axis2:contribution", "axis2:contribution", "axis2:entitlement", "axis2:entitlement"],
+      "next": "A2_Q2"
+    },
+
+    {
+      "id": "A2_Q2",
+      "type": "question",
+      "text": "Your work effort:",
+      "options": ["Extra effort", "Normal", "Avoided", "Complained"],
+      "signal": ["axis2:contribution", "axis2:neutral", "axis2:entitlement", "axis2:entitlement"],
+      "next": "BRIDGE_2_3"
+    },
+
+    { "id": "BRIDGE_2_3", "type": "bridge", "text": "Now think beyond yourself.", "next": "A3_Q1" },
+
+    {
+      "id": "A3_Q1",
+      "type": "question",
+      "text": "Who were you thinking about most?",
+      "options": ["Only me", "Team", "Colleague", "Customer"],
+      "signal": ["axis3:self", "axis3:team", "axis3:team", "axis3:others"],
+      "next": "A3_Q2"
+    },
+
+    {
+      "id": "A3_Q2",
+      "type": "question",
+      "text": "Your main focus:",
+      "options": ["My tasks", "Team success", "Helping others", "Avoid stress"],
+      "signal": ["axis3:self", "axis3:team", "axis3:others", "axis3:self"],
+      "next": "SUMMARY"
+    },
+
+    { "id": "SUMMARY", "type": "summary_dynamic" },
+    { "id": "END", "type": "end", "text": "Reflection complete. See you tomorrow." }
+  ]
+}
